@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eef5f4">
+  <title>Student</title>
+  <style>
+    :root {
+      --ink: #183b3a;
+      --muted: #617775;
+      --paper: #f7faf8;
+      --surface: #ffffff;
+      --mint: #dcece5;
+      --sage: #a9c9bb;
+      --teal: #397b73;
+      --line: #dce7e2;
+      --accent: #e9bcae;
+      --shadow: 0 18px 55px rgba(27, 68, 62, .09);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--ink); background: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 44px)); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 10; backdrop-filter: blur(14px);
+      background: rgba(247,250,248,.88); border-bottom: 1px solid rgba(220,231,226,.8);
+    }
+    nav { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-family: Georgia, serif; font-size: 1.28rem; font-weight: 700; letter-spacing: -.03em; text-decoration: none; }
+    .brand span { color: var(--teal); }
+    .navlinks { display: flex; gap: 26px; align-items: center; }
+    .navlinks a { text-decoration: none; color: var(--muted); font-size: .9rem; }
+    .navlinks a:hover { color: var(--teal); }
+    .hero { padding: 82px 0 76px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 54px; align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--teal); text-transform: uppercase; letter-spacing: .16em; font-size: .72rem; font-weight: 800; }
+    h1 { font: 500 clamp(3.1rem, 7vw, 5.9rem)/.99 Georgia, serif; letter-spacing: -.055em; margin: 20px 0 24px; }
+    h1 em { color: var(--teal); font-weight: 400; }
+    .lead { max-width: 590px; color: var(--muted); font-size: 1.08rem; }
+    .actions { display: flex; gap: 13px; flex-wrap: wrap; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 13px 20px; border-radius: 999px; font-weight: 700; font-size: .9rem; text-decoration: none; transition: transform .2s, box-shadow .2s; }
+    .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .primary { color: white; background: var(--teal); }
+    .secondary { border: 1px solid var(--line); background: white; }
+    .art { min-height: 430px; position: relative; display: grid; place-items: center; }
+    .art-card { width: min(100%, 420px); aspect-ratio: 4/4.35; border-radius: 48% 48% 24px 24px; background: linear-gradient(145deg, #dcece5, #b7d3c7 58%, #e9c7b9); position: relative; overflow: hidden; box-shadow: var(--shadow); }
+    .sun { position: absolute; width: 190px; height: 190px; border-radius: 50%; background: #f7e3c8; top: 45px; right: 40px; opacity: .95; }
+    .leaf { position: absolute; width: 120px; height: 220px; border-radius: 100% 0 100% 0; background: rgba(57,123,115,.78); transform: rotate(32deg); bottom: 8px; left: 70px; }
+    .leaf.two { width: 92px; height: 180px; left: 175px; bottom: 4px; transform: rotate(65deg); background: rgba(31,92,83,.75); }
+    .stem { position: absolute; height: 255px; width: 3px; background: rgba(24,59,58,.65); bottom: -10px; left: 175px; transform: rotate(25deg); }
+    .art-note { position: absolute; bottom: 22px; right: -8px; background: white; padding: 16px 20px; border-radius: 14px; box-shadow: var(--shadow); font: italic 1rem Georgia, serif; }
+    section { padding: 76px 0; }
+    .section-top { display: flex; justify-content: space-between; align-items: end; gap: 25px; margin-bottom: 32px; }
+    .section-label { color: var(--teal); text-transform: uppercase; letter-spacing: .15em; font-size: .72rem; font-weight: 800; }
+    h2 { font: 500 clamp(2.2rem, 4vw, 3.5rem)/1.05 Georgia, serif; letter-spacing: -.04em; margin: 10px 0 0; }
+    .section-description { color: var(--muted); max-width: 440px; margin: 0; padding: 0; background: transparent !important; border: 0 !important; outline: 0 !important; box-shadow: none !important; appearance: none; -webkit-appearance: none; }
+    .section-top .section-description:focus, .section-top .section-description:focus-visible, .section-top .section-description:focus-within { outline: 0 !important; border: 0 !important; box-shadow: none !important; }
+    .section-top .section-description::before, .section-top .section-description::after { content: none !important; display: none !important; }
+    .section-description, .section-description:focus, .section-description:focus-visible { outline: none !important; border: 0 !important; box-shadow: none !important; }
+    .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 25px; }
+    .quote-card { background: var(--mint); padding: 34px; border-radius: 22px; display: flex; flex-direction: column; justify-content: space-between; min-height: 250px; }
+    .quote-card p { font: italic 1.65rem/1.35 Georgia, serif; margin: 0; }
+    .quote-card small { color: var(--muted); letter-spacing: .08em; text-transform: uppercase; font-size: .68rem; }
+    .about-copy { background: white; border: 1px solid var(--line); padding: 34px; border-radius: 22px; }
+    .about-copy p { color: var(--muted); margin-top: 0; }
+    .skills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .skill { background: white; border: 1px solid var(--line); border-radius: 18px; padding: 22px; min-height: 145px; }
+    .skill .num { color: #8eaaa0; font: 1.1rem Georgia, serif; }
+    .skill h3 { margin: 22px 0 4px; font: 500 1.25rem Georgia, serif; }
+    .skill p { margin: 0; color: var(--muted); font-size: .86rem; }
+    .experience { background: #edf4f0; }
+    .experience-card { background: white; border: 1px solid var(--line); border-radius: 22px; padding: 30px 34px; }
+    .experience-card h3 { font: 500 1.55rem Georgia, serif; margin: 0 0 7px; }
+    .experience-card p { color: var(--muted); margin: 0; }
+    .experience-card .tag { display: inline-block; margin-top: 18px; background: var(--mint); color: var(--teal); border-radius: 99px; padding: 6px 12px; font-size: .76rem; font-weight: 700; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; }
+    .contact-panel { background: var(--ink); color: white; padding: 38px; border-radius: 24px; }
+    .contact-panel p { color: #c6d8d2; }
+    .contact-panel .btn { background: white; color: var(--ink); margin-top: 10px; }
+    .contact-details { color: var(--muted); }
+    .contact-details a { color: var(--teal); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    footer { border-top: 1px solid var(--line); padding: 24px 0; color: var(--muted); font-size: .82rem; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 20px; }
+
+    .contact-form { display: grid; gap: 13px; margin-top: 18px; }
+    .contact-form label { display: grid; gap: 6px; color: #e7f0ec; font-size: .88rem; font-weight: 650; }
+    .contact-form input, .contact-form textarea { width: 100%; border: 1px solid rgba(220,231,226,.35); border-radius: 12px; padding: 12px 14px; font: inherit; color: var(--ink); background: #fff; }
+    .contact-form textarea { min-height: 125px; resize: vertical; }
+    .contact-form input:focus, .contact-form textarea:focus { outline: 2px solid var(--sage); outline-offset: 2px; }
+    .contact-form button { border: 0; cursor: pointer; font: inherit; }
+    .form-note { color: #c6d8d2; font-size: .78rem; margin: 0; }
+    @media (max-width: 760px) {
+      .navlinks { gap: 13px; } .navlinks a { font-size: .8rem; }
+      .hero { padding-top: 55px; } .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .art { min-height: 350px; } .art-card { max-width: 330px; }
+      .skills { grid-template-columns: repeat(2, 1fr); }
+      .section-top { display: block; } .section-description { margin-top: 16px; }
+    }
+    @media (max-width: 440px) {
+      .wrap { width: min(100% - 30px, 1120px); }
+      nav { align-items: flex-start; flex-direction: column; padding: 15px 0; gap: 9px; }
+      .navlinks { width: 100%; justify-content: space-between; }
+      .skills { grid-template-columns: 1fr 1fr; gap: 9px; }
+      .skill { padding: 16px; } .skill h3 { font-size: 1.08rem; }
+      .quote-card, .about-copy, .contact-panel { padding: 25px; }
+      footer .wrap { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="#home">Portfolio</a>
+      <div class="navlinks">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Biology student · Curious mind</div>
+          <h1>Learning with <em>purpose.</em><br>Growing with curiosity.</h1>
+          <p class="lead">I’m a college student studying Biology, studying science while developing the communication, organization, and problem-solving skills that help me contribute to a team.</p>
+          <div class="actions">
+            <a class="btn secondary" href="Purvangi_Patel_Green_Resume.pdf" target="_blank" rel="noopener">View my resume ↗</a>
+          </div>
+        </div>
+        <div class="art" aria-label="Abstract botanical illustration">
+          <div class="art-card"><div class="sun"></div><div class="stem"></div><div class="leaf"></div><div class="leaf two"></div></div>
+          <div class="art-note">Curiosity is where growth begins.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-top">
+          <div><div class="section-label">01 / About</div><h2>A little about me</h2></div>
+        </div>
+        <div class="about-grid">
+          <div class="quote-card"><p>“Every new experience is a chance to learn something meaningful.”</p><small>My approach to learning</small></div>
+          <div class="about-copy">
+            <p>I’m currently pursuing my studies in Biology and enjoy learning how living systems work and how science connects to everyday life. I value being dependable, staying organized, and approaching challenges with a positive attitude.</p>
+            <p>Through school and customer-facing work, I’ve continued to strengthen my ability to communicate clearly, support others, manage responsibilities, and adapt to new situations. I’m excited to keep learning and exploring opportunities where I can grow.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap">
+        <div class="section-top">
+          <div><div class="section-label">02 / Strengths</div><h2>Skills I bring</h2></div>
+        </div>
+        <div class="skills">
+          <article class="skill"><div class="num">01</div><h3>Communication</h3><p>Listening carefully and sharing information clearly.</p></article>
+          <article class="skill"><div class="num">02</div><h3>Organization</h3><p>Keeping tasks, details, and priorities on track.</p></article>
+          <article class="skill"><div class="num">03</div><h3>Problem solving</h3><p>Thinking through challenges and finding useful next steps.</p></article>
+          <article class="skill"><div class="num">04</div><h3>Data entry</h3><p>Handling information carefully and accurately.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="experience" id="experience">
+      <div class="wrap">
+        <div class="section-top">
+          <div><div class="section-label">03 / Experience</div><h2>Experience & learning</h2></div>
+        </div>
+        <article class="experience-card">
+          <h3>Customer Service Experience</h3>
+          <p>Developed skills in assisting customers, communicating professionally, staying organized, and responding thoughtfully to day-to-day needs. These experiences have helped me become more adaptable, dependable, and comfortable working with people.</p>
+          <span class="tag">Communication · Teamwork · Reliability</span>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap contact-grid">
+        <div>
+          <div class="section-label">04 / Contact</div>
+          <h2>Let’s connect.</h2>
+          <p class="section-description">I’m always open to learning about opportunities, meeting new people, and connecting with others who value growth.</p>
+          <div class="contact-details">
+            <p><strong>Resume:</strong> <a href="Purvangi_Patel_Green_Resume.pdf" target="_blank" rel="noopener">View resume</a></p>
+          </div>
+        </div>
+        <div class="contact-panel">
+          <h3 style="font:500 1.8rem Georgia,serif;margin:0">Have a question or opportunity?</h3>
+          <p>Have a question or opportunity? Fill out the form below. I’d be happy to hear from you.</p>
+          <form class="contact-form" name="contact" method="POST" data-netlify="true" action="/thank-you.html">
+            <input type="hidden" name="form-name" value="contact">
+            <label for="contact-name">Full name
+              <input id="contact-name" name="Name" type="text" autocomplete="name" required>
+            </label>
+            <label for="contact-email">Email address
+              <input id="contact-email" name="Email" type="email" autocomplete="email" required>
+            </label>
+            <label for="contact-subject">Subject
+              <input id="contact-subject" name="Subject" type="text" required>
+            </label>
+            <label for="contact-message">Message
+              <textarea id="contact-message" name="Message" required></textarea>
+            </label>
+            <button class="btn" type="submit">Send message ↗</button>
+            <p class="form-note">Your email app will open with your message ready to send.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><span>© 2026 Student</span><span>Made with curiosity and care.</span></div></footer>
+</body>
+</html>
